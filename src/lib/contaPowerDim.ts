@@ -2,7 +2,7 @@
    Conta PowerDim — acesso ao SimuPower pelo MESMO e-mail e senha (14/09/2026)
    -----------------------------------------------------------------------------
    Espelho de contaGroundPro.ts, apontando para o backend do PowerDim (projeto
-   Supabase hjgcykabpvligkupjjhx). A regra de acesso é a do próprio PowerDim
+   Supabase self-hosted da VPS do PowerDim; era o projeto hjgcykabpvligkupjjhx). A regra de acesso é a do próprio PowerDim
    (src/lib/access.js de lá, `hasValidAccess`) MAIS o flag `user_access.simupower`:
 
      status 'trial'  → vale até trial_ends_at
@@ -22,9 +22,9 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 const URL_POWERDIM: string =
-  import.meta.env.VITE_POWERDIM_URL || 'https://hjgcykabpvligkupjjhx.supabase.co'
+  import.meta.env.VITE_POWERDIM_URL || 'https://supabase-powerdim.eletricaacademy.com.br'
 const KEY_POWERDIM: string =
-  import.meta.env.VITE_POWERDIM_KEY || 'sb_publishable_Tq73y7kW9FZ6bi0P10Deaw_eM0Pp7pz'
+  import.meta.env.VITE_POWERDIM_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhqZ2N5a2FicHZsaWdrdXBqamh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3NzAwMTAsImV4cCI6MjA5NTM0NjAxMH0.4rORiuz-7hxhFVVcm4DuTlCPS_xyF6YlhdDMwpHC8xQ'
 
 let cliente: SupabaseClient | null = null
 
